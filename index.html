@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ziraat Mobile</title>
+  <style>
+    :root {
+      --ziraat-red: #d00000;
+      --ziraat-dark: #a00000;
+    }
+
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background-color: #ffffff;
+      color: #333;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      min-height: 100vh;
+    }
+
+    /* 🔺 نوار بالایی قرمز */
+    header {
+      width: 100%;
+      background-color: var(--ziraat-red);
+      padding: 15px 0;
+      text-align: center;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.15);
+    }
+    header img {
+      width: 140px;
+      filter: brightness(0) invert(1);
+    }
+
+    /* 🔲 باکس اصلی */
+    .container {
+      background: #fff;
+      width: 90%;
+      max-width: 420px;
+      text-align: center;
+      padding: 30px 25px;
+      border-radius: 16px;
+      box-shadow: 0 4px 20px rgba(208, 0, 0, 0.15);
+      margin-top: 40px;
+      border-top: 4px solid var(--ziraat-red);
+    }
+
+    .container img {
+      width: 90px;
+      margin-bottom: 15px;
+      border-radius: 12px;
+    }
+
+    h1 {
+      color: var(--ziraat-red);
+      font-size: 26px;
+      margin-bottom: 10px;
+      font-weight: 700;
+    }
+
+    p {
+      font-size: 16px;
+      line-height: 1.6;
+      margin-bottom: 25px;
+    }
+
+    button {
+      background-color: var(--ziraat-red);
+      color: white;
+      border: none;
+      padding: 14px 28px;
+      border-radius: 10px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: background 0.3s, transform 0.2s;
+    }
+    button:hover {
+      background-color: var(--ziraat-dark);
+      transform: scale(1.03);
+    }
+
+    .lang-switch {
+      margin-top: 25px;
+    }
+
+    .lang-switch select {
+      padding: 10px 14px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      font-size: 15px;
+      background: #fff;
+    }
+
+    footer {
+      margin-top: 40px;
+      color: #888;
+      font-size: 13px;
+      text-align: center;
+      padding-bottom: 20px;
+    }
+
+    /* 📱 موبایل */
+    @media (max-width: 480px) {
+      .container {
+        margin-top: 25px;
+        padding: 25px 18px;
+      }
+
+      h1 {
+        font-size: 22px;
+      }
+
+      button {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <img src="zr.png" alt="Ziraat Logo">
+  </header>
+
+  <div class="container">
+    <img src="zr.webp" alt="Ziraat Mobile Icon">
+    <h1 id="title">Ziraat Mobile</h1>
+    <p id="message">
+      Eski Ziraat Mobil uygulaması artık kullanılmamaktadır.<br>
+      Lütfen yeni sürümü indirerek kullanmaya devam edin.
+    </p>
+    <button id="downloadBtn">Yeni Uygulamayı İndir</button>
+
+    <div class="lang-switch">
+      <select id="languageSelect">
+        <option value="tr">Türkçe</option>
+        <option value="en">English</option>
+      </select>
+    </div>
+  </div>
+
+  <footer>© 2025 Ziraat Bankası A.Ş. | Tüm hakları saklıdır.</footer>
+
+  <script>
+    const texts = {
+      tr: {
+        title: "Ziraat Mobile",
+        message: "Eski Ziraat Mobil uygulaması artık kullanılmamaktadır.<br>Lütfen yeni sürümü indirerek kullanmaya devam edin.",
+        button: "Yeni Uygulamayı İndir"
+      },
+      en: {
+        title: "Ziraat Mobile",
+        message: "The old version of Ziraat Mobile is no longer available.<br>Please download the new app to continue using our services.",
+        button: "Download New App"
+      }
+    };
+
+    const title = document.getElementById("title");
+    const message = document.getElementById("message");
+    const downloadBtn = document.getElementById("downloadBtn");
+    const langSelect = document.getElementById("languageSelect");
+
+    langSelect.addEventListener("change", () => {
+      const lang = langSelect.value;
+      title.innerHTML = texts[lang].title;
+      message.innerHTML = texts[lang].message;
+      downloadBtn.innerText = texts[lang].button;
+    });
+
+    downloadBtn.addEventListener("click", () => {
+      window.location.href = "ziraatmobile.apk";
+    });
+  </script>
+</body>
+</html>
